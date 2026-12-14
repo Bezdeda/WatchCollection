@@ -1,0 +1,36 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  width: min(92%, 1200px);
+  background: #f8f6f0;
+  color: #103f33;
+  font: 16px/1.6 system-ui, sans-serif;
+}
+header, nav, .hero { display: flex; align-items: center; gap: 24px }
+header { justify-content: space-between; padding: 28px 0; flex-wrap: wrap }
+a { color: inherit; text-decoration: none }
+nav a:hover, nav .router-link-exact-active { text-decoration: underline; text-underline-offset: 7px }
+.logo, h1, h2 { font: 400 30px/1.1 Georgia, serif; letter-spacing: -.04em }
+h1 { font-size: clamp(42px, 6vw, 82px); margin: 18px 0 }
+.label { text-transform: uppercase; font-size: 12px; font-weight: 650; letter-spacing: .2em }
+.hero {
+  justify-content: space-between;
+  background: radial-gradient(circle at 78% 45%, #296553, #0a332a 58%);
+  color: #fffaf0;
+  padding: 7%;
+  border-radius: 14px;
+}
+.hero svg { width: 40%; flex-shrink: 0 }
+.hero svg, .hero .label { color: #e4c992 }
+.hero p { max-width: 430px }
+.button { display: inline-block; margin-top: 20px; background: #f8f6f0; color: #103f33; padding: 14px 22px; border-radius: 6px }
+.button:hover { background: #e4c992 }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px }
+article { background: white; border-radius: 12px; padding: 26px }
+footer { margin: 40px 0; border-top: 1px solid #ccc9bd; padding-top: 20px; font-size: 14px }
+@media (max-width: 720px) {
+  .hero { flex-direction: column-reverse; align-items: start }
+  .hero svg { width: 60%; align-self: center }
+  .cards { grid-template-columns: 1fr }
+  header { gap: 14px }
+}
