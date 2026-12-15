@@ -1,3 +1,5 @@
+import { createPinia } from 'pinia'
+import CollectionView from './views/CollectionView.vue'
 import { createApp } from 'vue'
 import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
@@ -13,6 +15,7 @@ const router = createRouter({
     { path: '/', component: HomeView, meta: { title: 'Domov' } },
     { path: '/katalog', component: CatalogView, meta: { title: 'Katalóg' } },
     { path: '/katalog/:id', component: DetailView, meta: { title: 'Detail hodiniek' } },
+    { path: '/zbierka', component: CollectionView, meta: { title: 'Moja zbierka' } },
     { path: '/sprievodca', component: GuideView, meta: { title: 'Sprievodca' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
@@ -26,4 +29,4 @@ router.afterEach(to => {
   document.title = to.meta.title + ' | WatchCollection'
 })
 
-createApp(App).use(router).mount('#app')
+createApp(App).use(createPinia()).use(router).mount('#app')

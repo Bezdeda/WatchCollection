@@ -95,3 +95,60 @@ dd { text-align: right; font-weight: 600 }
   .summary, button { font-size: 14px }
   dd { overflow-wrap: anywhere }
 }
+.model, .picture { position: relative }
+.model > a { display: block }
+.model > a:focus-visible { outline-offset: -4px }
+.heart {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  fill: none;
+}
+.heart svg { width: 22px }
+.heart:hover { background: #fff5eb }
+.heart[aria-pressed=true] { color: #a13737; fill: currentColor }
+.owned { margin-top: 12px; font-weight: 600 }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 32px;
+  background: linear-gradient(110deg, #0a332a, #225b48);
+  color: #edd6aa;
+  border-radius: 14px;
+  margin-top: 28px;
+}
+.stats strong { display: block; color: white; font: 30px Georgia, serif; margin-top: 8px; overflow-wrap: anywhere }
+.purchase { background: #e7ece4; border-radius: 12px; padding: 20px }
+.fields { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px }
+.action {
+  display: inline-block;
+  background: #103f33;
+  color: white;
+  border-radius: 6px;
+  padding: 12px 16px;
+  text-decoration: none;
+}
+.action:hover { background: #28614e }
+.purchase .action { margin-top: 16px }
+.remove, [role=alert] { color: #992e2e }
+@media (max-width: 960px) {
+  .stats { grid-template-columns: repeat(2, 1fr); padding: 22px }
+  .fields { grid-template-columns: 1fr }
+  .detail > div { min-width: 0 }
+}
+@media (max-width: 520px) {
+  nav { width: 100%; justify-content: space-between; gap: 6px; font-size: 14px }
+  .stats { gap: 18px 10px; padding: 16px; font-size: 14px }
+  .stats strong { font-size: 21px }
+  .summary h2 { font-size: 23px }
+  .action { font-size: 14px; padding: 12px }
+  input[type=date] { min-width: 0 }
+}
