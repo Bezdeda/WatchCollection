@@ -10,6 +10,12 @@ const price = ref(purchase.value?.price ?? '')
 const date = ref(purchase.value?.date ?? today)
 const editing = ref(false)
 
+function edit() {
+  price.value = purchase.value.price
+  date.value = purchase.value.date
+  editing.value = true
+}
+
 function save() {
   collection.purchases[props.watch.id] = { price: price.value, date: date.value }
   editing.value = false
@@ -29,7 +35,7 @@ function remove() {
     <strong>V zbierke · {{ euro.format(purchase.price) }}</strong>
     <div>Nákup {{ new Date(purchase.date).toLocaleDateString('sk-SK', { timeZone: 'UTC' }) }}</div>
     <RouterLink class="action" to="/zbierka">Moja zbierka →</RouterLink>
-    <button @click="editing = true">Upraviť</button>
+    <button @click="edit">Upraviť</button>
     <button class="remove" @click="remove">Odstrániť</button>
   </div>
   <form v-else class="purchase" @submit.prevent="save">
