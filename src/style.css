@@ -20,8 +20,7 @@ h1 { font-size: clamp(42px, 6vw, 82px); margin: 18px 0 }
   padding: 7%;
   border-radius: 14px;
 }
-.hero svg { width: 40%; flex-shrink: 0 }
-.hero svg, .hero .label { color: #e4c992 }
+.hero .label { color: #e4c992 }
 .hero p { max-width: 430px }
 .button { display: inline-block; margin-top: 20px; background: #f8f6f0; color: #103f33; padding: 14px 22px; border-radius: 6px }
 .button:hover { background: #e4c992 }
@@ -30,7 +29,69 @@ article { background: white; border-radius: 12px; padding: 26px }
 footer { margin: 40px 0; border-top: 1px solid #ccc9bd; padding-top: 20px; font-size: 14px }
 @media (max-width: 720px) {
   .hero { flex-direction: column-reverse; align-items: start }
-  .hero svg { width: 60%; align-self: center }
   .cards { grid-template-columns: 1fr }
   header { gap: 14px }
+}
+.featured {
+  display: grid;
+  width: 40%;
+  justify-items: center;
+  gap: 20px;
+  color: #efd6ab;
+  font: 18px Georgia, serif;
+}
+.featured .watch { height: clamp(240px, 30vw, 380px); transform: rotate(12deg) }
+.hero + h2 { margin: 48px 0 0; font-size: 36px }
+.model { background: white; border-radius: 12px; overflow: hidden }
+.picture {
+  height: 300px;
+  padding: 28px;
+  background: radial-gradient(ellipse at 38% 30%, #fffef9, #e4e0d6);
+}
+.model:hover .picture { background: #e0e8e2 }
+.caption { padding: 20px 24px; font-size: 14px }
+.caption .label { color: #756037 }
+h3 { font: 26px/1.15 Georgia, serif; margin: 6px 0 14px }
+.arrow { float: right; font-size: 18px }
+.more, button { display: inline-block; text-decoration: underline; text-underline-offset: 5px }
+.more { margin-top: 24px }
+.filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 36px;
+}
+label { min-width: 0; font-weight: 600; font-size: 14px }
+input, select, button { color: inherit; font: 400 16px system-ui; padding: 12px }
+input, select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #c9c8bc;
+  background: white;
+  border-radius: 6px;
+  height: 48px;
+}
+button { background: none; border: 0; cursor: pointer; padding-right: 0 }
+.summary { display: flex; justify-content: space-between; align-items: center; margin: 18px 0 }
+.summary + .cards { margin-top: 0 }
+.detail { display: grid; grid-template-columns: 45% 1fr; gap: 6%; align-items: center; margin: 30px 0 }
+.detail .picture { height: 530px; padding: 56px 10px; border-radius: 14px }
+.detail h1 { font-size: clamp(36px, 5vw, 64px) }
+dl { display: grid; grid-template-columns: auto auto }
+dt, dd { border-bottom: 1px solid #ccc9bd; padding: 12px 0; margin: 0 }
+dd { text-align: right; font-weight: 600 }
+@media (max-width: 940px) {
+  .filters, .cards { grid-template-columns: repeat(2, 1fr) }
+}
+@media (max-width: 720px) {
+  .featured { width: 100%; margin-top: 12px }
+  .featured .watch { height: 210px }
+  .detail, .cards { grid-template-columns: 1fr; gap: 24px }
+  .detail .picture { height: 340px; padding: 32px }
+  .filters { gap: 12px }
+  .filters label:first-child, .filters label:last-child { grid-column: 1 / -1 }
+  nav { flex-wrap: wrap; gap: 16px }
+  .summary, button { font-size: 14px }
+  dd { overflow-wrap: anywhere }
 }

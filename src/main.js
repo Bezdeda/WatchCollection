@@ -3,16 +3,23 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 import App from './App.vue'
 import HomeView from './views/HomeView.vue'
 import GuideView from './views/GuideView.vue'
+import CatalogView from './views/CatalogView.vue'
+import DetailView from './views/DetailView.vue'
 import './style.css'
 
 const router = createRouter({
   history: createWebHashHistory(),
   routes: [
     { path: '/', component: HomeView, meta: { title: 'Domov' } },
+    { path: '/katalog', component: CatalogView, meta: { title: 'Katalóg' } },
+    { path: '/katalog/:id', component: DetailView, meta: { title: 'Detail hodiniek' } },
     { path: '/sprievodca', component: GuideView, meta: { title: 'Sprievodca' } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior(to, from, saved) {
+    if (saved) return saved
+    if (to.path !== from.path) return { top: 0 }
+  },
 })
 
 router.afterEach(to => {
