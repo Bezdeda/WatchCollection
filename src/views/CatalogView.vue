@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PageIntro from '../components/PageIntro.vue'
 import SelectField from '../components/SelectField.vue'
@@ -10,19 +10,25 @@ const route = useRoute()
 const router = useRouter()
 const brands = [...new Set(watches.map(item => item.brand))].sort()
 const movements = [...new Set(watches.map(item => item.movement))]
-const search = ref(String(route.query.q || ''))
-const brand = ref(route.query.brand || '')
-const movement = ref(route.query.movement || '')
-const sort = ref(route.query.sort || '')
 
-watch([search, brand, movement, sort], () => {
-  router.replace({ query: {
-    q: search.value || undefined,
-    brand: brand.value || undefined,
-    movement: movement.value || undefined,
-    sort: sort.value || undefined
-  } })
-})
+function filterValue(key, options) {
+  return computed({
+    get() {
+      const value = route.query[key]
+      if (typeof value !== 'string') return ''
+      if (options && !options.includes(value)) return ''
+      return value
+    },
+    set(value) {
+      router.replace({ query: { ...route.query, [key]: value || undefined } })
+    }
+  })
+}
+
+const search = filterValue('q')
+const brand = filterValue('brand', brands)
+const movement = filterValue('movement', movements)
+const sort = filterValue('sort', ['name', 'small', 'large'])
 
 const results = computed(() => {
   const term = search.value.trim().toLowerCase()
@@ -38,10 +44,7 @@ const results = computed(() => {
 })
 
 function reset() {
-  search.value = ''
-  brand.value = ''
-  movement.value = ''
-  sort.value = ''
+  router.replace({ query: {} })
 }
 </script>
 
